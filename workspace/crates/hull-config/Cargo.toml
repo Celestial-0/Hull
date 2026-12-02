@@ -1,0 +1,4 @@
+[package]
+name = "hull-config"
+version.workspace = true
+edition = "2024"

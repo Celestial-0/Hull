@@ -1,0 +1,4 @@
+[package]
+name = "hull-packaging"
+version.workspace = true
+edition = "2024"

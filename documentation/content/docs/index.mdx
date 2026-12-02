@@ -1,0 +1,43 @@
+---
+title: Hull overview
+description: Hull's planned release workflow for Rust and GPUI desktop apps.
+---
+
+Hull is an early-stage project for teams building Rust desktop apps with GPUI. It aims to make releases easier to repeat on macOS and Windows, from packaging through signed installers and updates.
+
+## The release work
+
+Compiling the app is one part of a release. Teams also need installers, code signing, update delivery, and a safe upgrade path for each platform. Hull is being designed around that release work.
+
+## Planned workflow
+
+The planned CLI and CI integration would help a GPUI project set up release configuration, sign artifacts, and publish releases. The command behavior, configuration format, build support, and service integration have not been defined yet.
+
+The current command names are design targets:
+
+```text
+hull init
+hull sign
+hull ship
+```
+
+These commands are not available in the current repository.
+
+## Open-core boundary
+
+The CLI and CI action are planned as open source. The hosted signing and update service is planned as closed source.
+
+There is no hosted service in this repository. The boundary between the client tools and service will be clearer once their interfaces are designed.
+
+## Current stage
+
+Hull is at the scaffold stage. The Rust workspace contains placeholder binary and library crates. Packaging, signing, publishing, and updates are not implemented, and there is no installable CLI or CI action.
+
+<Cards>
+  <Card href="/docs/status" title="Current status">
+    What the repository contains today.
+  </Card>
+  <Card href="/docs/roadmap" title="Proposed roadmap">
+    The proposed steps toward a working release workflow.
+  </Card>
+</Cards>

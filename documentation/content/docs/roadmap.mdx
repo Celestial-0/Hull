@@ -1,0 +1,36 @@
+---
+title: Proposed roadmap
+description: A working plan for building Hull's desktop release workflow.
+---
+
+This is a working plan with no dates. The order may change as the design develops. None of the capabilities below is implemented yet.
+
+## 1. Specify a release
+
+Decide what a GPUI project provides and what Hull produces. This includes supported builds, target platforms, artifact formats, release metadata, and the split between the CLI and hosted service. Set signing and update requirements before settling on a configuration format or service protocol.
+
+## 2. Implement the CLI
+
+The CLI package is empty. The current command design targets are:
+
+- `hull init` to create project configuration.
+- `hull sign` to sign release artifacts.
+- `hull ship` to publish a release and update metadata.
+
+Options, error handling, and the boundary between local and hosted work are still to be designed. These commands are not available yet.
+
+## 3. Add packaging and signing
+
+Build platform-specific packaging and signing. The goal is signed, updatable installers for macOS and Windows. Supported configurations and prerequisites still need to be decided and tested.
+
+## 4. Add CI and updates
+
+Create an open-source CI action that follows the same release flow as the CLI. Design update publishing and upgrades so releases can be verified and applied safely. Neither exists yet.
+
+## 5. Build and test the hosted service
+
+Build the planned closed-source signing and update service, then test the full release path with GPUI apps on supported platforms. Credential handling, recovery, rollout, and failure procedures will depend on the final design.
+
+## Scope
+
+Hull's near-term scope is desktop app distribution: packaging, signing, updates, and safe upgrades. A backend-aware GPUI component registry is a later idea. A signed runtime for agent-generated UI is a long-term direction. Neither is part of the planned release workflow.

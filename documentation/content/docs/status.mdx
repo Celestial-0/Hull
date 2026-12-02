@@ -1,0 +1,33 @@
+---
+title: Current status
+description: What is in the Hull repository and what remains unimplemented.
+---
+
+## Scaffold stage
+
+Hull `0.0.1` is an initial pre-release scaffold. The repository contains a Rust workspace and a Fumadocs site, but Hull itself is not usable yet.
+
+### In the repository
+
+- The `workspace/` Rust workspace has placeholder binaries for `hull-cli` and `hull-tool`.
+- Library crate shells named `hull-core`, `hull-config`, `hull-packaging`, `hull-signing`, and `hull-update`.
+- This Fumadocs site for the project overview and plans.
+- A root `justfile` with Rust formatting, metadata, check, and test commands.
+
+The Rust entry points are empty. Each library contains only a crate description.
+
+### Not implemented
+
+- The planned `hull init`, `hull sign`, and `hull ship` commands.
+- GPUI packaging or installer generation for macOS and Windows.
+- Artifact signing, release publishing, update delivery, or safe upgrades.
+- The open-source CI action and hosted signing and update service.
+- A published binary, CLI installation instructions, a product release, or a runnable quickstart.
+
+The workspace passes its current build and empty test suites. These checks cover the scaffold only; they do not show that Hull can package or ship an app.
+
+## Next design work
+
+The first design task is to define a small end-to-end release flow. That means deciding what a project provides, which artifacts Hull produces, what signing needs, and how the CLI and CI action would use the hosted service. The configuration format and service protocol are still open.
+
+The [proposed roadmap](/docs/roadmap) has no dates and may change as the design develops.
